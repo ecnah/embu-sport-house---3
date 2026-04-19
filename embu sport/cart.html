@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Bag | KINETIC</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="cart-page-body">
+
+  <!-- Top Navbar -->
+  <nav class="navbar" style="border-bottom: none; background: transparent;">
+    <div class="nav-container">
+      <a href="index.html" style="text-decoration:none; color:inherit;"><div class="logo"><i>KINETIC</i></div></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Sports</a></li>
+        <li><a href="jerseys.html">Jerseys</a></li>
+        <li><a href="footwear.html">Footwear</a></li>
+        <li><a href="gym.html">Gym</a></li>
+        <li><a href="accessories.html">Accessories</a></li>
+        <li><a href="core_threads.html">Apparel</a></li>
+        <li><a href="balls.html">Balls</a></li>
+      </ul>
+      <div class="nav-actions" style="display:flex; align-items:center; gap:1.5rem;">
+        <a href="cart.html" class="cart-icon-wrapper" id="cart-icon" style="background: transparent;">
+          <i class="fas fa-shopping-cart" style="font-size: 1.2rem; color: var(--primary-blue);"></i>
+          <span class="cart-badge" id="cart-count">0</span>
+        </a>
+        <i class="fas fa-bars" id="mobile-menu-trigger" style="font-size: 1.4rem; cursor: pointer; display: none; color: #111;"></i>
+      </div>
+    </div>
+  </nav>
+
+  <div id="mobile-menu-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:998; backdrop-filter:blur(2px);"></div>
+  <div id="mobile-menu-drawer" style="position:fixed; top:0; right:-100%; width:80%; max-width:300px; height:100%; background:#fff; z-index:999; transition:right 0.3s ease; box-shadow:-5px 0 15px rgba(0,0,0,0.1); padding:2rem; overflow-y:auto; display:flex; flex-direction:column;">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f0f0f0; padding-bottom:1rem; margin-bottom:2rem;">
+      <div style="font-size:1.5rem; font-weight:900; font-style:italic;">KINETIC</div>
+      <i class="fas fa-times" id="mobile-menu-close" style="font-size:1.5rem; cursor:pointer; color:#888;"></i>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:1.5rem; font-size:1.2rem; font-weight:700;">
+      <a href="index.html" style="color:#000; text-decoration:none;">Home</a>
+      <a href="shop.html" style="color:#000; text-decoration:none;">Sports</a>
+      <a href="jerseys.html" style="color:#000; text-decoration:none;">Jerseys</a>
+      <a href="footwear.html" style="color:#000; text-decoration:none;">Footwear</a>
+      <a href="gym.html" style="color:#000; text-decoration:none;">Gym</a>
+      <a href="accessories.html" style="color:#000; text-decoration:none;">Accessories</a>
+      <a href="core_threads.html" style="color:#000; text-decoration:none;">Apparel</a>
+    </div>
+  </div>
+
+  <style>
+    @media (max-width: 768px) {
+      .nav-links { display: none !important; }
+      #mobile-menu-trigger { display: block !important; }
+      .cart-container { grid-template-columns: 1fr !important; padding: 1rem !important; margin: 2rem auto !important; }
+      .cart-header { display: none; }
+      .cart-item { display: grid !important; grid-template-columns: 80px 1fr !important; gap: 1rem !important; align-items: start !important; }
+      .item-info { flex-direction: column !important; }
+      .item-details { max-width: 100%; margin-left:0 !important; }
+      .item-actions { padding-right: 0 !important; flex-direction:row !important; gap: 1rem !important; margin-top: 1rem; grid-column: span 2; justify-content:flex-start;}
+    }
+  </style>
+
+  <!-- Cart Section -->
+  <main class="cart-main-container">
+    <div class="cart-header-title">
+      <h1>SHOPPING BAG</h1>
+      <p>Review your gear before checking out.</p>
+    </div>
+
+    <div class="cart-layout">
+      <!-- Left side: Items -->
+      <div class="cart-left">
+        <div class="cart-items-list" id="cart-page-items">
+          <!-- Dynamically populated by main.js -->
+        </div>
+        
+        <!-- Trust Badges -->
+        <div class="trust-badges">
+          <div class="badge">
+            <i class="fas fa-shield-alt"></i>
+            <span>SAFE CHECKOUT</span>
+          </div>
+          <div class="badge">
+            <i class="fas fa-award"></i>
+            <span>100% QUALITY</span>
+          </div>
+          <div class="badge">
+            <i class="fas fa-truck"></i>
+            <span>FAST DELIVERY</span>
+          </div>
+          <div class="badge">
+            <i class="fas fa-history"></i>
+            <span>EASY RETURNS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right side: Summary -->
+      <div class="cart-right">
+        <div class="order-summary-box">
+          <h2>ORDER SUMMARY</h2>
+          
+          <div class="summary-line">
+            <span>Subtotal</span>
+            <span id="summary-subtotal">KSH 0</span>
+          </div>
+          <div class="summary-line">
+            <span>Estimated Shipping</span>
+            <span class="highlight-cyan">FREE</span>
+          </div>
+          
+          <div class="summary-total">
+            <span>Total</span>
+            <span id="summary-total">KSH 0</span>
+          </div>
+          
+          <button class="whatsapp-btn" id="full-checkout-btn">
+            <i class="fab fa-whatsapp"></i>
+            <span>PLACE ORDER VIA<br>WHATSAPP</span>
+          </button>
+          
+          <p class="summary-note">
+            YOUR ORDER DETAILS WILL BE AUTOMATICALLY SENT TO OUR WHATSAPP DM FOR FINAL CONFIRMATION AND BARGAINING.
+          </p>
+          
+          <div class="info-box">
+            <div class="info-icon"><i class="fas fa-info"></i></div>
+            <div class="info-text">
+              <strong>BARGAINING ENABLED</strong>
+              <p>We value our local customers. Prices can be negotiated for bulk orders or loyal members once we chat on WhatsApp.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h2><i>KINETIC</i></h2>
+        <p>EMBU SPORTS HOUSE - PRODUCING CHAMPIONS SINCE 1998. AUTHENTIC GEAR. REAL MOMENTUM.</p>
+        <div class="social-icons">
+          <i class="fas fa-globe"></i>
+          <i class="fas fa-share-alt"></i>
+          <i class="fab fa-instagram"></i>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>QUICK LINKS</h4>
+        <ul>
+          <li><a href="index.html">ABOUT US</a></li>
+          <li><a href="index.html">CONTACT</a></li>
+          <li><a href="index.html">SHIPPING</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>SUPPORT</h4>
+        <ul>
+          <li><a href="index.html">RETURNS</a></li>
+          <li><a href="index.html">PRIVACY POLICY</a></li>
+          <li><a href="index.html">TERMS OF SERVICE</a></li>
+        </ul>
+      </div>
+      <div class="footer-links" style="grid-column: span 1;">
+        <h4>NEWSLETTER</h4>
+        <div class="input-group" style="width:100%; max-width: 300px;">
+          <input type="email" placeholder="EMAIL" style="width:100%;">
+          <button class="btn-primary" style="padding: 0 1rem;"><i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p style="text-align: center; width: 100%;">&copy; 2026 KINETIC SPORTS HOUSE. ALL RIGHTS RESERVED.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

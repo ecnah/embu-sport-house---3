@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Footwear | KINETIC</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background: #ffffff; color: #1a1a1a; font-family: 'Outfit', sans-serif;">
+
+  <!-- Minimal White Nav -->
+  <div class="min-top-nav min-container">
+    <a href="index.html" style="text-decoration:none; color:inherit;"><div class="min-logo">KINETIC</div></a>
+    <div class="min-nav-links">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Sports</a>
+      <a href="jerseys.html">Jerseys</a>
+      <a href="footwear.html" class="active">Footwear</a>
+      <a href="gym.html">Gym</a>
+      <a href="accessories.html">Accessories</a>
+      <a href="core_threads.html">Apparel</a>
+      <a href="balls.html">Balls</a>
+    </div>
+    <div style="display:flex; gap: 1.5rem; align-items: center;">
+      <a href="cart.html" class="min-cart" id="cart-icon">
+        <i class="fas fa-shopping-cart"></i>
+        <div class="min-cart-count" id="cart-count">0</div>
+      </a>
+      <i class="fas fa-bars" id="mobile-menu-trigger" style="font-size: 1.4rem; cursor: pointer; display: none; color: #111;"></i>
+    </div>
+  </div>
+
+  <div id="mobile-menu-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:998; backdrop-filter:blur(2px);"></div>
+  <div id="mobile-menu-drawer" style="position:fixed; top:0; right:-100%; width:80%; max-width:300px; height:100%; background:#fff; z-index:999; transition:right 0.3s ease; box-shadow:-5px 0 15px rgba(0,0,0,0.1); padding:2rem; overflow-y:auto; display:flex; flex-direction:column;">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f0f0f0; padding-bottom:1rem; margin-bottom:2rem;">
+      <div style="font-size:1.5rem; font-weight:900; font-style:italic;">KINETIC</div>
+      <i class="fas fa-times" id="mobile-menu-close" style="font-size:1.5rem; cursor:pointer; color:#888;"></i>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:1.5rem; font-size:1.2rem; font-weight:700;">
+      <a href="index.html" style="color:#000; text-decoration:none;">Home</a>
+      <a href="shop.html" style="color:#000; text-decoration:none;">Sports</a>
+      <a href="jerseys.html" style="color:#000; text-decoration:none;">Jerseys</a>
+      <a href="footwear.html" style="color:#000; text-decoration:none;">Footwear</a>
+      <a href="gym.html" style="color:#000; text-decoration:none;">Gym</a>
+      <a href="accessories.html" style="color:#000; text-decoration:none;">Accessories</a>
+      <a href="core_threads.html" style="color:#000; text-decoration:none;">Apparel</a>
+    </div>
+    <div style="margin-top:auto; padding-top:2rem;">
+      <div style="background:#f1f5f9; padding:0.8rem; border-radius:50px; display:flex; align-items:center; gap:0.5rem; color:#64748b;">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search..." style="background:transparent; border:none; outline:none; width:100%;">
+      </div>
+    </div>
+  </div>
+
+  <style>
+    @media (max-width: 768px) {
+      .min-nav-links { display: none !important; }
+      #mobile-menu-trigger { display: block !important; }
+      .min-layout { grid-template-columns: 1fr !important; }
+      .min-sidebar { margin-bottom: 2rem; border-right: none; border-bottom: 1px solid #f0f0f0; padding-bottom: 2rem; }
+      .min-grid { grid-template-columns: 1fr 1fr !important; gap: 1rem !important; }
+      #catalog-products-grid { grid-template-columns: 1fr 1fr !important; gap: 1rem !important; }
+    }
+    @media (max-width: 480px) {
+      .min-grid { grid-template-columns: 1fr !important; }
+      #catalog-products-grid { grid-template-columns: 1fr !important; }
+    }
+  </style>
+
+  <!-- Black Brand Strip -->
+  <style>
+    .marquee-content {
+      display: flex;
+      flex-wrap: nowrap;
+      animation: minScrollMarquee 20s linear infinite;
+    }
+    .min-brand-strip {
+      padding: 0 !important;
+      overflow: hidden;
+      display: flex;
+      flex-wrap: nowrap;
+      background: #111;
+      color: white;
+    }
+    .min-brand-strip span {
+      padding: 1rem 3rem !important;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    @keyframes minScrollMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); } 
+    }
+  </style>
+  <div class="min-brand-strip">
+    <div class="marquee-content">
+      <span>ADIDAS</span><span>MIKASA</span><span>PUMA</span><span>NIKE</span><span>UNDER ARMOUR</span>
+      <span>ADIDAS</span><span>MIKASA</span><span>PUMA</span><span>NIKE</span><span>UNDER ARMOUR</span>
+      <span>ADIDAS</span><span>MIKASA</span><span>PUMA</span><span>NIKE</span><span>UNDER ARMOUR</span>
+      <span>ADIDAS</span><span>MIKASA</span><span>PUMA</span><span>NIKE</span><span>UNDER ARMOUR</span>
+    </div>
+  </div>
+
+  <!-- Breadcrumbs -->
+  <div class="min-breadcrumbs min-container">
+    <a href="index.html">Home</a> &gt; <a href="shop.html">Sports</a> &gt; <span style="color:#111">Footwear</span>
+  </div>
+
+  <!-- Main Layout -->
+  <div class="min-layout">
+    <style>.min-layout { grid-template-columns: 1fr !important; gap: 0 !important; }</style>
+
+    <!-- Main Grid -->
+    <main class="min-main">
+      
+      <!-- Category Navigation Entry Point -->
+      <div style="background: linear-gradient(135deg, #00609c, #0f172a); border-radius: 12px; padding: 2rem; margin-bottom: 2rem; color: white; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <h3 style="font-size: 1.8rem; font-weight: 900; margin-bottom: 0.5rem; letter-spacing:-0.5px;">Shop By Style</h3>
+          <p style="color:#b3dbfc; font-size: 0.9rem;">Running, Training, Trail, and Lifestyle.</p>
+        </div>
+        <a href="footwear_categories.html" style="background: white; color: #00609c; padding: 0.8rem 1.5rem; border-radius: 6px; font-weight: 800; text-decoration: none; display:inline-block; transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">View All Styles <i class="fas fa-arrow-right" style="margin-left:5px;"></i></a>
+      </div>
+      <div class="min-main-header">
+        <h2 class="min-main-title">Footwear</h2>
+        <div class="min-sort">Sort by: Recommended <i class="fas fa-chevron-down"></i></div>
+      </div>
+
+      <div class="min-grid">
+      <!-- Add your products here -->
+    </div>
+    </main>
+  </div>
+
+  <!-- Minimal Footer -->
+  <footer class="min-footer">
+    <div class="min-footer-col">
+      <div class="min-footer-logo">KINETIC</div>
+      <p>EMBU SPORTS HOUSE - PRODUCING CHAMPIONS SINCE 1996. AUTHENTIC GEAR. REAL MOMENTUM.</p>
+      <div style="margin-top:1rem; display:flex; gap:1rem; color:#111;">
+        <i class="fab fa-facebook-f"></i> <i class="fab fa-twitter"></i> <i class="fab fa-instagram"></i>
+      </div>
+    </div>
+    <div class="min-footer-col">
+      <h4>QUICK LINKS</h4>
+      <a href="index.html">ABOUT US</a>
+      <a href="index.html">CONTACT</a>
+      <a href="index.html">SHIPPING</a>
+    </div>
+    <div class="min-footer-col">
+      <h4>SUPPORT</h4>
+      <a href="index.html">RETURNS</a>
+      <a href="index.html">PRIVACY POLICY</a>
+      <a href="index.html">TERMS OF SERVICE</a>
+    </div>
+    <div class="min-footer-col">
+      <h4>NEWSLETTER</h4>
+      <div class="min-newsletter">
+        <input type="email" placeholder="EMAIL...">
+        <button><i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </footer>
+  <div style="text-align:center; padding:1.5rem; font-size:0.6rem; color:#888; border-top:1px solid #f0f0f0;">
+    &copy; 2026 KINETIC SPORTS HOUSE. ALL RIGHTS RESERVED.
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.querySelectorAll('.min-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const id = card.getAttribute('data-id');
+        if(id) {
+          window.location.href = `product.html?id=${id}`;
+        }
+      });
+    });
+  </script>
+  <script src="js/filters.js"></script>
+</body>
+</html>

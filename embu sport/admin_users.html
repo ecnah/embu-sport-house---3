@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Management | Admin Central</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body style="background-color: #f7f9fa;">
+
+  <!-- Sidebar Overlay -->
+  <div class="ad-sidebar-overlay" onclick="document.querySelector('.ad-sidebar').classList.remove('open'); document.querySelector('.ad-sidebar-overlay').classList.remove('open');"></div>
+
+  <!-- Sidebar -->
+  <aside class="ad-sidebar" style="background-color: #fcfcfc;">
+    <div class="ad-logo-area" style="padding-top: 2rem;">
+      <div>
+        <div class="ad-logo-text" style="color: #00609c; letter-spacing: -1px; font-size:1.3rem;">Kinetic Admin</div>
+        <div class="ad-logo-sub" style="font-size: 0.6rem; color:var(--ad-text-light); text-transform:none;">User Directory</div>
+      </div>
+    </div>
+    
+    <nav class="ad-nav">
+      <a href="admin.html" class="ad-nav-item"><i class="fas fa-th-large"></i> Dashboard</a>
+      <a href="admin_products.html" class="ad-nav-item"><i class="fas fa-box"></i> Products</a>
+      <a href="admin_orders.html" class="ad-nav-item"><i class="fas fa-shopping-cart"></i> Orders</a>
+      <a href="admin_analytics.html" class="ad-nav-item"><i class="fas fa-chart-bar"></i> Analytics</a>
+      <a href="admin_users.html" class="ad-nav-item active"><i class="fas fa-users"></i> Users</a>
+      <a href="admin_settings.html" class="ad-nav-item" style="margin-top:1rem;"><i class="fas fa-cog"></i> Settings</a>
+    </nav>
+    
+    <div class="ad-sidebar-bottom" style="margin-top:auto; padding: 1.5rem; border-top:1px solid #f1f3f6;">
+      <div style="display:flex; align-items:center; gap:0.5rem; cursor:pointer; transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'" onclick="window.location.href='admin_profile.html'">
+        <img src="" style="width:36px; height:36px; border-radius:50%;">
+        <div>
+          <div style="font-size:0.8rem; font-weight:800; color:#111;">Velocity Admin</div>
+          <div style="font-size:0.65rem; color:#94a3b8;">SUPERUSER</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Area -->
+  <main class="ad-main">
+    
+    <!-- Top Header -->
+    <header class="ad-header" style="background:transparent; border-bottom: none; height:80px; justify-content:space-between; padding-left:2.5rem;">
+      <div style="display:flex; align-items:center;">
+        <i class="fas fa-bars ad-mobile-menu-btn" onclick="document.querySelector('.ad-sidebar').classList.add('open'); document.querySelector('.ad-sidebar-overlay').classList.add('open');"></i>
+        <div class="ad-search" style="width:350px; background:#e2e8f0; border:none; border-radius:12px;">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Search staff or customers...">
+        </div>
+      </div>
+      
+      <div class="ad-header-right">
+        <a href="index.html" class="ad-btn-white" style="margin-right:1rem; text-decoration:none; display:flex; align-items:center; gap:0.5rem; font-size:0.8rem; padding:0.4rem 0.8rem;"><i class="fas fa-external-link-alt"></i> View Store</a><div class="ad-header-icon"><i class="fas fa-bell"></i><div class="badge" style="background:#00609c;"></div></div>
+        <div class="ad-header-icon" style="margin-left: 0.5rem;"><i class="fas fa-cog"></i></div>
+        <div class="ad-user-profile" style="border-left:none; padding-left:1rem;" onclick="window.location.href='admin_profile.html'">
+          <div style="text-align:right; margin-right:0.8rem;">
+             <div class="ad-user-name" style="color:#111; font-weight:700;">Velocity Admin</div>
+             <div class="ad-user-role" style="font-size:0.6rem;">SUPERUSER</div>
+          </div>
+          <div class="ad-user-avatar" style="width:32px; height:32px; border-radius:50%;">
+            <img src="" alt="Admin">
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Scrollable Content -->
+    <div class="ad-content">
+
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom: 2rem;">
+        <div>
+          <h1 class="ad-page-title" style="color:#2f3b4c; font-size:2.5rem; font-weight:900; letter-spacing: -1px; margin-bottom: 0.5rem;">User Management</h1>
+          <p class="ad-page-subtitle" style="font-size: 1rem; color:var(--ad-text-light);">Administer staff access, manage customer profiles and track activity.</p>
+        </div>
+        <div>
+          <button id="btn-add-user" class="ad-btn-add" style="background:var(--ad-primary); color:white; border:none; padding:0.6rem 1.2rem; border-radius:4px; font-weight:700; cursor:pointer;"><i class="fas fa-user-plus"></i> Add User</button>
+        </div>
+      </div>
+
+       <div class="ad-card" style="padding:0; box-shadow:0 4px 15px rgba(0,0,0,0.02); border:1px solid #f1f3f6;">
+        
+        <div class="ad-card-header" style="padding: 1.5rem; justify-content:space-between; border-bottom:1px solid #f1f3f6;">
+           <div class="ad-card-title" style="font-size:1.2rem; font-weight:900;">Directory</div>
+           <div class="ad-pill-tabs">
+             <div class="ad-pill active">All</div>
+             <div class="ad-pill">Staff</div>
+             <div class="ad-pill">Customers</div>
+           </div>
+        </div>
+
+        <table class="ad-table" style="margin-top:0;">
+          <thead>
+            <tr>
+              <th style="padding-left:1.5rem; font-size:0.7rem; font-weight:800; letter-spacing:1px; padding-bottom:1rem; border-bottom:1px solid #eee;">NAME</th>
+              <th style="font-size:0.7rem; font-weight:800; letter-spacing:1px; padding-bottom:1rem; border-bottom:1px solid #eee;">EMAIL</th>
+              <th style="font-size:0.7rem; font-weight:800; letter-spacing:1px; padding-bottom:1rem; border-bottom:1px solid #eee;">ROLE</th>
+              <th style="font-size:0.7rem; font-weight:800; letter-spacing:1px; padding-bottom:1rem; border-bottom:1px solid #eee;">STATUS</th>
+            </tr>
+          </thead>
+          <tbody>
+<!-- Empty Database -->
+</tbody>
+        </table>
+       </div>
+       
+       <!-- Add User Modal Layer -->
+       <div id="ad-user-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:9999; justify-content:center; align-items:center;">
+          <div style="background:white; padding:2rem; border-radius:8px; width:400px; box-shadow:0 10px 30px rgba(0,0,0,0.1);">
+              <h2 style="margin-top:0; font-weight:800; color:#111;">Add New User</h2>
+              <div style="margin-bottom:1rem;">
+                 <label style="display:block; font-size:0.75rem; font-weight:700; margin-bottom:0.3rem;">Full Name</label>
+                 <input type="text" id="add-u-name" class="ad-input" style="width:100%; padding:0.5rem; border:1px solid #ccc; border-radius:4px;">
+              </div>
+              <div style="margin-bottom:1rem;">
+                 <label style="display:block; font-size:0.75rem; font-weight:700; margin-bottom:0.3rem;">Email Address</label>
+                 <input type="email" id="add-u-email" class="ad-input" style="width:100%; padding:0.5rem; border:1px solid #ccc; border-radius:4px;">
+              </div>
+              <div style="margin-bottom:1.5rem;">
+                 <label style="display:block; font-size:0.75rem; font-weight:700; margin-bottom:0.3rem;">Role</label>
+                 <select id="add-u-role" class="ad-input" style="width:100%; padding:0.5rem; border:1px solid #ccc; border-radius:4px;">
+                    <option>Customer</option>
+                    <option>Staff</option>
+                    <option>Admin</option>
+                 </select>
+              </div>
+              <div style="display:flex; justify-content:flex-end; gap:1rem;">
+                 <button id="btn-close-modal" style="padding:0.5rem 1rem; border:none; background:#eee; cursor:pointer; font-weight:700; border-radius:4px;">Cancel</button>
+                 <button id="btn-save-user" style="padding:0.5rem 1rem; border:none; background:#00609c; color:white; cursor:pointer; font-weight:700; border-radius:4px;">Create User</button>
+              </div>
+          </div>
+       </div>
+
+    </div>
+  </main>
+<script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

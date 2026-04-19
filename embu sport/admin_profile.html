@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Profile | Admin Central</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body style="background-color: #f7f9fa;">
+
+  <div class="ad-sidebar-overlay" onclick="document.querySelector('.ad-sidebar').classList.remove('open'); document.querySelector('.ad-sidebar-overlay').classList.remove('open');"></div>
+
+  <!-- Sidebar -->
+  <aside class="ad-sidebar" style="background-color: #fcfcfc;">
+    <div class="ad-logo-area" style="padding-top: 2rem;">
+      <div>
+        <div class="ad-logo-text" style="color: #111; letter-spacing: -1px; font-size:1.3rem;">Admin Central</div>
+        <div class="ad-logo-sub" style="font-size: 0.6rem; color:var(--ad-text-light); text-transform:none;">System Management</div>
+      </div>
+    </div>
+    
+    <nav class="ad-nav">
+      <a href="admin.html" class="ad-nav-item"><i class="fas fa-th-large"></i> Dashboard</a>
+      <a href="admin_products.html" class="ad-nav-item"><i class="fas fa-box"></i> Products</a>
+      <a href="admin_orders.html" class="ad-nav-item"><i class="fas fa-shopping-cart"></i> Orders</a>
+      <a href="admin_analytics.html" class="ad-nav-item"><i class="fas fa-chart-bar"></i> Analytics</a>
+      <a href="admin_users.html" class="ad-nav-item"><i class="fas fa-users"></i> Users</a>
+      <a href="admin_settings.html" class="ad-nav-item" style="margin-top:1rem;"><i class="fas fa-cog"></i> Settings</a>
+    </nav>
+    
+    <div class="ad-sidebar-bottom" style="margin-top:auto; padding: 1.5rem; border-top:1px solid #f1f3f6;">
+      <div style="display:flex; align-items:center; gap:0.5rem; background:#f0f9ff; padding:0.8rem; border-radius:8px; cursor:pointer;" onclick="window.location.href='admin_profile.html'">
+        <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?q=80&w=100&auto=format&fit=crop" style="width:36px; height:36px; border-radius:50%;">
+        <div>
+          <div style="font-size:0.8rem; font-weight:800; color:#00609c;">Velocity Admin</div>
+          <div style="font-size:0.65rem; color:#94a3b8; letter-spacing:0.5px;">SUPERUSER</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Area -->
+  <main class="ad-main">
+    
+    <!-- Top Header -->
+    <header class="ad-header" style="background:transparent; border-bottom: 1px solid #e2e8f0; height:80px; justify-content:space-between; padding-left:2.5rem;">
+      <div style="display:flex; align-items:center;">
+        <i class="fas fa-bars ad-mobile-menu-btn" onclick="document.querySelector('.ad-sidebar').classList.add('open'); document.querySelector('.ad-sidebar-overlay').classList.add('open');"></i>
+        <h2 style="font-size:1.4rem; font-weight:900; letter-spacing:-0.5px; color:#111; margin-right:2rem; margin-bottom:0;">AdminPortal</h2>
+        <div class="ad-search" style="width:300px; background:#f1f3f6; border:none; border-radius:6px; padding:0.4rem 1rem;">
+          <i class="fas fa-search" style="color:#94a3b8; font-size:0.8rem;"></i>
+          <input type="text" placeholder="Search parameters..." style="font-size:0.8rem;">
+        </div>
+      </div>
+      
+      <div class="ad-header-right" style="gap:1.5rem;">
+        <div class="ad-header-icon" style="color:#64748b;"><i class="fas fa-bell"></i><div class="badge" style="background:#ef4444;"></div></div>
+        <div style="text-align:right;">
+          <div style="font-size:0.85rem; font-weight:800; color:#111;">Velocity Admin</div>
+          <div style="font-size:0.6rem; font-weight:800; color:#00609c; letter-spacing:1px;">ACTIVE NOW</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Scrollable Content -->
+    <div class="ad-content">
+
+      <!-- Profile Hero Block -->
+      <div class="ad-profile-hero">
+        <div style="position:relative;">
+          <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?q=80&w=400&auto=format&fit=crop" class="ad-profile-pic">
+          <div id="btn-upload-avatar" style="position:absolute; bottom:-10px; right:-10px; background:#00609c; color:white; width:40px; height:40px; border-radius:8px; display:flex; align-items:center; justify-content:center; cursor:pointer;"><i class="fas fa-camera"></i></div>
+        </div>
+        <div style="max-width:550px;">
+          <span class="ad-prof-tag" id="prof-tag-role">VERIFICATION LEVEL: SYSTEM ADMIN</span>
+          <h1 id="prof-hero-name" style="font-size:4rem; font-weight:900; letter-spacing:-2px; color:#0f172a; line-height:1; margin-bottom:1rem;">Velocity Admin</h1>
+          <p id="prof-hero-bio" style="font-size:1.1rem; color:#64748b; line-height:1.6;">Overseeing the global operations of the Sports House. Committed to athletic excellence and digital innovation.</p>
+        </div>
+      </div>
+
+      <!-- Mid Layout -->
+      <div class="ad-middle-grid" style="grid-template-columns: 2fr 1fr;">
+        
+        <!-- Left: Personal Info -->
+        <div class="ad-settings-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem;">
+            <h3 style="font-size:1.2rem; font-weight:900; color:#111; margin:0;">Personal Information</h3>
+            <div style="display:flex; gap:1rem;">
+               <a href="#" id="btn-save-prof" style="display:none; font-size:0.85rem; font-weight:700; color:white; background:#00609c; padding:0.4rem 1rem; border-radius:4px; text-decoration:none;"><i class="fas fa-save" style="margin-right:5px;"></i> Save</a>
+               <a href="#" id="btn-edit-prof" style="font-size:0.85rem; font-weight:700; color:#00609c; text-decoration:none;"><i class="fas fa-pen" style="margin-right:5px;"></i> Edit Profile</a>
+            </div>
+          </div>
+
+          <div class="ad-settings-form-row">
+            <div>
+              <label style="display:block; font-size:0.75rem; font-weight:800; color:#64748b; margin-bottom:0.5rem; letter-spacing:1px;">FULL NAME</label>
+              <input type="text" id="prof-name" class="ad-settings-input" value="Velocity Admin" readonly>
+            </div>
+            <div>
+               <label style="display:block; font-size:0.75rem; font-weight:800; color:#64748b; margin-bottom:0.5rem; letter-spacing:1px;">EMAIL ADDRESS</label>
+               <input type="text" id="prof-email" class="ad-settings-input" value="admin@embusports.com" readonly>
+            </div>
+          </div>
+
+           <div class="ad-settings-form-row">
+            <div>
+              <label style="display:block; font-size:0.75rem; font-weight:800; color:#64748b; margin-bottom:0.5rem; letter-spacing:1px;">PHONE NUMBER</label>
+              <input type="text" id="prof-phone" class="ad-settings-input" value="+254 700 123 456" readonly>
+            </div>
+            <div>
+               <label style="display:block; font-size:0.75rem; font-weight:800; color:#64748b; margin-bottom:0.5rem; letter-spacing:1px;">ROLE</label>
+               <input type="text" id="prof-role" class="ad-settings-input" value="Superuser (System Admin)" readonly>
+            </div>
+          </div>
+
+           <div>
+             <label style="display:block; font-size:0.75rem; font-weight:800; color:#64748b; margin-bottom:0.5rem; letter-spacing:1px;">BIO</label>
+             <textarea id="prof-bio" class="ad-settings-input" style="height:100px; resize:none; font-family:inherit; line-height:1.5;" readonly>Passionate about sports gear and performance tracking.</textarea>
+           </div>
+        </div>
+
+        <!-- Right Stack -->
+        <div style="display:flex; flex-direction:column; gap:1.5rem;">
+          
+          <!-- Activity Logs Card -->
+          <div class="ad-settings-card" style="background:#0f172a; border:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+              <h3 style="font-size:1.1rem; font-weight:900; color:white; margin:0;">Activity Logs</h3>
+              <i class="fas fa-history" style="color:#38bdf8;"></i>
+            </div>
+            
+            <div class="ad-activity-timeline">
+              <div class="ad-activity-item">
+                <div class="ad-activity-title">Updated order #VS-9482</div>
+                <div class="ad-activity-time">2 hours ago</div>
+              </div>
+              <div class="ad-activity-item">
+                <div class="ad-activity-title">Added new product: Velocity Pro Cleats</div>
+                <div class="ad-activity-time">Yesterday, 4:15 PM</div>
+              </div>
+              <div class="ad-activity-item">
+                <div class="ad-activity-title">Resolved support ticket #102</div>
+                <div class="ad-activity-time">Oct 24, 2026</div>
+              </div>
+            </div>
+
+            <button id="btn-prof-activity" style="width:100%; border:1px solid #1e293b; background:transparent; color:#e2e8f0; padding:0.8rem; border-radius:6px; font-size:0.75rem; font-weight:800; letter-spacing:1px; margin-top:1rem; cursor:pointer; transition:background 0.2s;" onmouseover="this.style.background='#1e293b'" onmouseout="this.style.background='transparent'">VIEW ALL ACTIVITY</button>
+
+          </div>
+
+          <!-- Account Actions Card -->
+          <div class="ad-settings-card">
+             <h3 style="font-size:1.1rem; font-weight:900; color:#111; margin-bottom:1.5rem;">Account</h3>
+             
+             <button id="btn-prof-logout" class="ad-acc-btn">
+               <span><i class="fas fa-sign-out-alt" style="margin-right:8px; color:#64748b;"></i> Logout Session</span>
+               <i class="fas fa-chevron-right" style="color:#cbd5e1; font-size:0.8rem;"></i>
+             </button>
+
+             <button id="btn-prof-delete" class="ad-acc-btn danger" style="margin-bottom:0;">
+               <span><i class="fas fa-times-circle" style="margin-right:8px;"></i> Delete Account</span>
+               <i class="fas fa-exclamation-triangle" style="font-size:0.8rem;"></i>
+             </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Banner Graphic -->
+      <div style="margin-top:2rem; height:150px; border-radius:12px; background: url('https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=1200&auto=format&fit=crop') center/cover; position:relative; overflow:hidden;">
+        <div style="position:absolute; inset:0; background:linear-gradient(to right, rgba(226, 232, 240, 0.9), rgba(226, 232, 240, 0.4)); display:flex; align-items:center; padding:2rem 3rem;">
+          <h2 style="font-size:2.5rem; font-weight:900; color:white; letter-spacing:1px; line-height:1; text-transform:uppercase;">High Performance<br>Admin Terminal</h2>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+<script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

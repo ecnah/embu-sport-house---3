@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add New Product | Velocity Sky Admin</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+  <!-- Sidebar Overlay -->
+  <div class="ad-sidebar-overlay"
+    onclick="document.querySelector('.ad-sidebar').classList.remove('open'); document.querySelector('.ad-sidebar-overlay').classList.remove('open');">
+  </div>
+
+  <!-- Sidebar -->
+  <aside class="ad-sidebar">
+    <div class="ad-logo-area">
+      <div class="ad-logo-icon"><i class="fas fa-chart-line"></i></div>
+      <div>
+        <div class="ad-logo-text">Velocity Sky</div>
+        <div class="ad-logo-sub">ELITE SPORTS ADMIN</div>
+      </div>
+    </div>
+
+    <nav class="ad-nav">
+      <a href="admin.html" class="ad-nav-item"><i class="fas fa-th-large"></i> Dashboard</a>
+      <a href="admin_products.html" class="ad-nav-item active"><i class="fas fa-box"></i> Products</a>
+      <a href="admin_orders.html" class="ad-nav-item"><i class="fas fa-shopping-cart"></i> Orders</a>
+      <a href="admin_analytics.html" class="ad-nav-item"><i class="fas fa-chart-bar"></i> Analytics</a>
+      <a href="admin_users.html" class="ad-nav-item"><i class="fas fa-users"></i> Users</a>
+      <a href="admin_settings.html" class="ad-nav-item" style="margin-top:1rem;"><i class="fas fa-cog"></i> Settings</a>
+    </nav>
+    
+    <div class="ad-sidebar-bottom" style="margin-top:auto; padding: 1.5rem; border-top:1px solid #f1f3f6;">
+      <div style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;" onclick="window.location.href='admin_profile.html'">
+        <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?q=80&w=100&auto=format&fit=crop" style="width:36px; height:36px; border-radius:50%;">
+        <div>
+          <div style="font-size:0.8rem; font-weight:800; color:#111;">Velocity Admin</div>
+          <div style="font-size:0.65rem; color:#94a3b8;">SUPERUSER</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Area -->
+  <main class="ad-main">
+
+    <!-- Top Header -->
+    <header class="ad-header">
+      <div style="display:flex; align-items:center;">
+        <i class="fas fa-bars ad-mobile-menu-btn"
+          onclick="document.querySelector('.ad-sidebar').classList.add('open'); document.querySelector('.ad-sidebar-overlay').classList.add('open');"></i>
+        <div class="ad-search">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Search products...">
+        </div>
+      </div>
+      <div class="ad-header-right">
+        <a href="index.html" class="ad-btn-white" style="margin-right:1rem; text-decoration:none; display:flex; align-items:center; gap:0.5rem; font-size:0.8rem; padding:0.4rem 0.8rem;"><i class="fas fa-external-link-alt"></i> View Store</a><div class="ad-header-icon"><i class="fas fa-bell"></i>
+          <div class="badge"></div>
+        </div>
+        <div class="ad-header-icon" style="margin-left: 0.5rem;"><i class="fas fa-cog"></i></div>
+        <div class="ad-user-profile">
+          <div class="ad-user-info">
+            <div class="ad-user-name">Embu Admin</div>
+            <div class="ad-user-role">Super User</div>
+          </div>
+          <div class="ad-user-avatar">
+            <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?q=80&w=100&auto=format&fit=crop"
+              alt="Admin">
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Scrollable Content -->
+    <div class="ad-content">
+      <div style="display:flex; align-items:center; gap: 1rem; margin-bottom: 2rem;">
+        <a href="admin_products.html"
+          style="color:var(--ad-text-light); text-decoration:none; font-size:1.2rem; transition: transform 0.2s;"><i
+            class="fas fa-arrow-left"></i></a>
+        <div>
+          <h1 class="ad-page-title" style="margin-bottom:0;">Add New Product</h1>
+          <p class="ad-page-subtitle" style="margin-bottom:0;">Expand your inventory catalog</p>
+        </div>
+      </div>
+
+      <!-- Add Product Form -->
+      <div class="ad-card ad-form-card">
+        <div class="ad-card-header">
+          <div class="ad-card-title">Product Details</div>
+        </div>
+
+        <form id="add-product-form">
+          <div class="ad-form-group">
+            <label class="ad-form-label">Product Name</label>
+            <input type="text" id="add-name" class="ad-form-input" placeholder="e.g. Velocity Pro Basketball" required>
+          </div>
+
+          <div class="ad-form-group">
+            <label class="ad-form-label">Stock Quantity</label>
+            <input type="number" id="add-stock" class="ad-form-input" placeholder="e.g. 50" required>
+          </div>
+
+          <div class="ad-form-row">
+            <div class="ad-form-group">
+              <label class="ad-form-label">Category</label>
+              <select class="ad-form-select" id="productCategory" onchange="toggleLeague()">
+                <option value="">Select Category</option>
+                <option value="Sports">Sports Equipment</option>
+                <option value="Footwear">Footwear</option>
+                <option value="Jerseys">Jerseys</option>
+                <option value="Gym">Gym</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Core Threads">Core Threads</option>
+              </select>
+            </div>
+
+            <div class="ad-form-group">
+              <label class="ad-form-label">Subcategory / Descriptor</label>
+              <input type="text" id="add-sub" class="ad-form-input" placeholder="e.g. Indoor Synthetic">
+            </div>
+          </div>
+
+          <div class="ad-form-row" id="leagueFormRow" style="display: none; background: #f8fafc; padding: 1rem; border-radius: 8px; border: 1px dashed #cbd5e1; margin-bottom: 1.5rem;">
+            <div class="ad-form-group" style="width:100%; margin-bottom:0;">
+              <label class="ad-form-label" style="color:#00609c;">Football League <span style="font-size:0.7rem; color:#64748b; font-weight:normal;">(For Jerseys Only)</span></label>
+              <select class="ad-form-select" id="add-league">
+                <option value="none">-- Select League --</option>
+                <option value="epl">Premier League (EPL)</option>
+                <option value="laliga">La Liga</option>
+                <option value="bundesliga">Bundesliga</option>
+                <option value="seriea">Serie A</option>
+                <option value="ligue1">Ligue 1</option>
+                <option value="kpl">Kenyan Premier League (KPL)</option>
+                <option value="international">International / National Teams</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <script>
+            function toggleLeague() {
+              const catSelect = document.getElementById('productCategory');
+              const leagueRow = document.getElementById('leagueFormRow');
+              if(catSelect.value === 'Jerseys') {
+                leagueRow.style.display = 'block';
+              } else {
+                leagueRow.style.display = 'none';
+              }
+            }
+          </script>
+
+          <div class="ad-form-row">
+            <div class="ad-form-group">
+              <label class="ad-form-label">Price (KSH)</label>
+              <input type="number" id="add-price" class="ad-form-input" placeholder="0.00" required>
+            </div>
+            <div class="ad-form-group">
+              <label class="ad-form-label">Stock Quantity</label>
+              <input type="number" class="ad-form-input" placeholder="10">
+            </div>
+          </div>
+
+          <div class="ad-form-group" style="margin-top: 1rem;">
+            <label class="ad-form-label">Product Image</label>
+            <div class="ad-image-upload-box">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <div style="font-weight:700; color:var(--ad-primary); margin-bottom:0.3rem;">Click to upload</div>
+              <div style="font-size:0.8rem;">or drag and drop SVG, PNG, JPG</div>
+            </div>
+          </div>
+
+          <div class="ad-form-actions">
+            <button type="button" class="ad-btn ad-btn-secondary"
+              onclick="window.location.href='admin_products.html'">Cancel</button>
+            <button type="button" class="ad-btn ad-btn-primary"
+              onclick="alert('Product added successfully!'); window.location.href='admin_products.html';">Save Product</button>
+          </div>
+        </form>
+
+      </div>
+
+    </div>
+  </main>
+
+<script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+
+</html>

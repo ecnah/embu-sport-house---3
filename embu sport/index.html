@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KINETIC</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- Minimal White Nav with Search -->
+  <div class="min-top-nav min-container" style="padding: 1.5rem 0; border-bottom: 1px solid #f0f0f0;">
+    <a href="index.html" style="text-decoration:none; color:inherit;">
+      <div class="min-logo">KINETIC</div>
+    </a>
+    <div class="min-nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="shop.html">Sports</a>
+      <a href="jerseys.html">Jerseys</a>
+      <a href="footwear.html">Footwear</a>
+      <a href="gym.html">Gym</a>
+      <a href="accessories.html">Accessories</a>
+      <a href="core_threads.html">Apparel</a>
+      <a href="balls.html">Balls</a>
+    </div>
+
+    <div style="display:flex; gap: 1.5rem; align-items: center;">
+      <div class="min-search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search gear...">
+      </div>
+      <a href="cart.html" class="min-cart" id="cart-icon">
+        <i class="fas fa-shopping-cart" style="color:#000;"></i>
+        <div class="min-cart-count" id="cart-count">0</div>
+      </a>
+      <!-- Hamburger Icon for Mobile -->
+      <i class="fas fa-bars" id="mobile-menu-trigger"
+        style="font-size: 1.4rem; cursor: pointer; display: none; color: #111;"></i>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer Overlay -->
+  <div id="mobile-menu-overlay"
+    style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:998; backdrop-filter:blur(2px);">
+  </div>
+  <div id="mobile-menu-drawer"
+    style="position:fixed; top:0; right:-100%; width:80%; max-width:300px; height:100%; background:#fff; z-index:999; transition:right 0.3s ease; box-shadow:-5px 0 15px rgba(0,0,0,0.1); padding:2rem; overflow-y:auto; display:flex; flex-direction:column;">
+    <div
+      style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f0f0f0; padding-bottom:1rem; margin-bottom:2rem;">
+      <div style="font-size:1.5rem; font-weight:900; font-style:italic;">KINETIC</div>
+      <i class="fas fa-times" id="mobile-menu-close" style="font-size:1.5rem; cursor:pointer; color:#888;"></i>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:1.5rem; font-size:1.2rem; font-weight:700;">
+      <a href="index.html" style="color:#000; text-decoration:none;">Home</a>
+      <a href="shop.html" style="color:#000; text-decoration:none;">Sports</a>
+      <a href="jerseys.html" style="color:#000; text-decoration:none;">Jerseys</a>
+      <a href="footwear.html" style="color:#000; text-decoration:none;">Footwear</a>
+      <a href="gym.html" style="color:#000; text-decoration:none;">Gym</a>
+      <a href="accessories.html" style="color:#000; text-decoration:none;">Accessories</a>
+      <a href="core_threads.html" style="color:#000; text-decoration:none;">Apparel</a>
+      <a href="balls.html" style="color:#000; text-decoration:none;">Balls</a>
+    </div>
+
+    <div style="margin-top:auto; padding-top:2rem;">
+      <div
+        style="background:#f1f5f9; padding:0.8rem; border-radius:50px; display:flex; align-items:center; gap:0.5rem; color:#64748b;">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search..."
+          style="background:transparent; border:none; outline:none; width:100%;">
+      </div>
+    </div>
+  </div>
+
+  <style>
+    /* Mobile Media Queries */
+    @media (max-width: 768px) {
+      .min-nav-links {
+        display: none !important;
+      }
+
+      .min-search-bar {
+        display: none !important;
+      }
+
+      #mobile-menu-trigger {
+        display: block !important;
+      }
+
+      .hero {
+        padding: 4rem 1.5rem !important;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem !important;
+      }
+
+      .hero-buttons {
+        flex-direction: column !important;
+        width: 100%;
+      }
+
+      .hero-buttons button {
+        width: 100%;
+        margin-bottom: 0.5rem;
+      }
+
+      .categories-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 1rem !important;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 1rem !important;
+      }
+
+      .trending-looks {
+        grid-template-columns: 1fr !important;
+      }
+
+      .look-card {
+        aspect-ratio: auto !important;
+        height: 350px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 2rem !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 2rem !important;
+      }
+
+      .categories-grid {
+        grid-template-columns: 1fr !important;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+  </style>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-content">
+      <span class="hero-tag">NEW IN SHOP NOW</span>
+      <h1>NEW ARRIVALS<br><span class="highlight">ELITE<br>PERFORMANCE</span></h1>
+      <p>Engineered for the modern athlete. Explore our latest<br>collection of high-performance technical gear designed
+        to<br>push your limits.</p>
+      <div class="hero-buttons">
+        <button class="btn-primary" onclick="window.location.href='shop.html'">Shop Collection</button>
+        <button class="btn-secondary" onclick="window.location.href='jerseys.html'">View Lookbook</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Brands Strip -->
+  <style>
+    .marquee-content {
+      display: flex;
+      flex-wrap: nowrap;
+      animation: scrollMarquee 20s linear infinite;
+    }
+
+    .brands-strip {
+      padding: 0 !important;
+      overflow: hidden;
+      display: flex;
+      flex-wrap: nowrap;
+    }
+
+    .brands-strip span {
+      padding: 1.5rem 3rem !important;
+      white-space: nowrap;
+    }
+
+    @keyframes scrollMarquee {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+  </style>
+  <div class="brands-strip">
+    <div class="marquee-content">
+      <span><i>ADIDAS</i></span>
+      <span><i>MIKASA</i></span>
+      <span><i>PUMA</i></span>
+      <span><i>NIKE</i></span>
+      <span><i>UNDER ARMOUR</i></span>
+      <!-- Duplicated for seamless loop -->
+      <span><i>ADIDAS</i></span>
+      <span><i>MIKASA</i></span>
+      <span><i>PUMA</i></span>
+      <span><i>NIKE</i></span>
+      <span><i>UNDER ARMOUR</i></span>
+      <!-- Third set for ultra-wide screens -->
+      <span><i>ADIDAS</i></span>
+      <span><i>MIKASA</i></span>
+      <span><i>PUMA</i></span>
+      <span><i>NIKE</i></span>
+      <span><i>UNDER ARMOUR</i></span>
+      <!-- Fourth set for ultra-wide screens -->
+      <span><i>ADIDAS</i></span>
+      <span><i>MIKASA</i></span>
+      <span><i>PUMA</i></span>
+      <span><i>NIKE</i></span>
+      <span><i>UNDER ARMOUR</i></span>
+    </div>
+  </div>
+
+  <!-- Featured Categories -->
+  <section class="featured-categories">
+    <div class="section-header">
+      <h2><i>FEATURED CATEGORIES</i></h2>
+      <div class="nav-arrows">
+        <button class="arrow-btn"><i class="fas fa-arrow-left"></i></button>
+        <button class="arrow-btn"><i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+    <div class="categories-grid">
+      <div class="category-card" onclick="window.location.href='shop.html'" style="cursor: pointer;">
+        <img src="" alt="Basketball">
+        <h3><i>SPORTS</i></h3>
+        <p>Professional Grade Gear</p>
+      </div>
+      <div class="category-card" onclick="window.location.href='jerseys.html'" style="cursor: pointer;">
+        <img src="" alt="Jersey">
+        <h3><i>JERSEYS</i></h3>
+        <p>Official Team Kits</p>
+      </div>
+      <div class="category-card" onclick="window.location.href='footwear.html'" style="cursor: pointer;">
+        <img src="" alt="Footwear">
+        <h3><i>FOOTWEAR</i></h3>
+        <p>Engineered Speed</p>
+      </div>
+      <div class="category-card" onclick="window.location.href='gym.html'" style="cursor: pointer;">
+        <img src="" alt="Gym">
+        <h3><i>GYM</i></h3>
+        <p>Elite Training Tools</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Exclusive Offers -->
+  <section class="exclusive-offers">
+    <div class="section-header-center">
+      <h2><i>EXCLUSIVE OFFERS</i></h2>
+      <p>Limited time promotions on our premium categories. Grab them before<br>they're gone.</p>
+    </div>
+
+    <div class="offers-grid">
+      <!-- Left Tall Card -->
+      <div class="offer-card tall" style="background-image: none; background-color: #e2e8f0;">
+        <div class="offer-content">
+          <span class="offer-tag">LTD / TIME</span>
+          <h3><i>HOODIE<br>FESTIVAL</i></h3>
+          <p>UP TO 30% OFF PREMIUM STREETWEAR</p>
+          <button class="btn-primary small" onclick="window.location.href='core_threads.html'">SHOP NOW</button>
+        </div>
+      </div>
+
+      <!-- Right Side Grid -->
+      <div class="offers-right">
+        <!-- Top Wide Card -->
+        <div class="offer-card wide" style="background-image: none; background-color: #e2e8f0;">
+          <div class="offer-content">
+            <h3><i>OUTERWEAR CORE</i></h3>
+            <p>BUY 1 GET 1 50% OFF</p>
+            <a href="core_threads.html" class="text-link">EXPLORE JACKETS</a>
+          </div>
+        </div>
+
+        <!-- Bottom Row -->
+        <div class="offers-bottom-row">
+          <!-- Bottom Left Square -->
+          <div class="offer-card square" style="background-image: none; background-color: #e2e8f0; cursor: pointer;"
+            onclick="window.location.href='accessories.html'">
+            <span class="small-tag white">NEW IN</span>
+            <h3 class="bottom-label"><i>TECH BAGS</i></h3>
+          </div>
+          <!-- Bottom Right Square -->
+          <div class="offer-card member-card">
+            <i class="fas fa-tag style-icon"></i>
+            <h3><i>MEMBER ACCESS</i></h3>
+            <p>Sign up for early drops & exclusive<br>discounts.</p>
+            <button class="btn-dark" onclick="alert('Join Club functionality coming soon!')">JOIN CLUB</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter-section">
+    <div class="newsletter-content">
+      <div class="newsletter-text">
+        <h2><i>DON'T MISS THE<br><span class="highlight">NEXT STARTING GUN</span></i></h2>
+        <p>Be the first to know about new arrivals, local events, and performance tips<br>from the pros at Embu Sports
+          House.</p>
+      </div>
+      <div class="newsletter-form">
+        <div class="input-group">
+          <input type="email" placeholder="Your performance email">
+          <button class="btn-primary inline" onclick="alert('Thank you for subscribing!')">JOIN</button>
+        </div>
+        <div class="support-text">
+          <i class="fas fa-square" style="font-size: 6px; margin-right: 5px;"></i> SUPPORTING ATHLETICS IN EMBU
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h2><i>KINETIC</i></h2>
+        <p>Embu Sports House is the premier destination for athletes who demand the best in gear, performance, and
+          style. Elevate your game.</p>
+        <div class="social-icons">
+          <i class="fas fa-stop" style="transform: rotate(45deg); font-size: 0.8em; margin: 0 4px;"></i>
+          <i class="fas fa-share-alt"></i>
+          <i class="fab fa-instagram"></i>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>SHOP GEAR</h4>
+        <ul>
+          <li><a href="index.html">ABOUT US</a></li>
+          <li><a href="index.html">SPORTS</a></li>
+          <li><a href="index.html">FOOTWEAR</a></li>
+          <li><a href="index.html">JERSEYS</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>SUPPORT</h4>
+        <ul>
+          <li><a href="index.html">CONTACT</a></li>
+          <li><a href="index.html">SHIPPING</a></li>
+          <li><a href="index.html">RETURNS</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>LEGAL</h4>
+        <ul>
+          <li><a href="index.html">PRIVACY POLICY</a></li>
+          <li><a href="index.html">TERMS OF SERVICE</a></li>
+          <li style="margin-top:2rem;"><a href="admin_login.html"
+              style="color:#0cebeb; font-weight:800; letter-spacing:1px;"><i class="fas fa-lock"
+                style="margin-right:5px;"></i> ADMIN PORTAL</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 KINETIC SPORTS HOUSE. ALL RIGHTS RESERVED.</p>
+      <div class="payment-methods">
+        <span>VISA</span>
+        <span>MASTERCARD</span>
+        <span>AMEX</span>
+        <span>MPESA</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Mobile Drawer Logic
+    document.addEventListener("DOMContentLoaded", () => {
+      const trigger = document.getElementById('mobile-menu-trigger');
+      const close = document.getElementById('mobile-menu-close');
+      const drawer = document.getElementById('mobile-menu-drawer');
+      const overlay = document.getElementById('mobile-menu-overlay');
+
+      function slideMobileMenu() {
+        if (drawer.style.right === '0px') {
+          drawer.style.right = '-100%';
+          overlay.style.display = 'none';
+          document.body.style.overflow = 'auto'; // allow scrolling
+        } else {
+          drawer.style.right = '0px';
+          overlay.style.display = 'block';
+          document.body.style.overflow = 'hidden'; // block background scroll
+        }
+      }
+
+      if (trigger) trigger.addEventListener('click', slideMobileMenu);
+      if (close) close.addEventListener('click', slideMobileMenu);
+      if (overlay) overlay.addEventListener('click', slideMobileMenu);
+    });
+  </script>
+</body>
+
+</html>

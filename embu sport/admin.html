@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Velocity Sky Elite Sports Admin | Embu Sports House</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- Sidebar Overlay -->
+  <div class="ad-sidebar-overlay" onclick="document.querySelector('.ad-sidebar').classList.remove('open'); document.querySelector('.ad-sidebar-overlay').classList.remove('open');"></div>
+
+  <!-- Sidebar -->
+  <aside class="ad-sidebar">
+    <div class="ad-logo-area">
+      <div class="ad-logo-icon"><i class="fas fa-chart-line"></i></div>
+      <div>
+        <div class="ad-logo-text">Velocity Sky</div>
+        <div class="ad-logo-sub">ELITE SPORTS ADMIN</div>
+      </div>
+    </div>
+    
+    <nav class="ad-nav">
+      <a href="admin.html" class="ad-nav-item active"><i class="fas fa-th-large"></i> Dashboard</a>
+      <a href="admin_products.html" class="ad-nav-item"><i class="fas fa-box"></i> Products</a>
+      <a href="admin_orders.html" class="ad-nav-item"><i class="fas fa-shopping-cart"></i> Orders</a>
+      <a href="admin_analytics.html" class="ad-nav-item"><i class="fas fa-chart-bar"></i> Analytics</a>
+      <a href="admin_users.html" class="ad-nav-item"><i class="fas fa-users"></i> Users</a>
+      <a href="admin_settings.html" class="ad-nav-item" style="margin-top:1rem;"><i class="fas fa-cog"></i> Settings</a>
+    </nav>
+    
+    <div class="ad-sidebar-bottom" style="margin-top:auto; padding: 1.5rem; border-top:1px solid #f1f3f6;">
+      <div style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;" onclick="window.location.href='admin_profile.html'">
+        <img src="" style="width:36px; height:36px; border-radius:50%;">
+        <div>
+          <div style="font-size:0.8rem; font-weight:800; color:#111;">Velocity Admin</div>
+          <div style="font-size:0.65rem; color:#94a3b8;">SUPERUSER</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Area -->
+  <main class="ad-main">
+    
+    <!-- Top Header -->
+    <header class="ad-header">
+      <div style="display:flex; align-items:center;">
+        <i class="fas fa-bars ad-mobile-menu-btn" onclick="document.querySelector('.ad-sidebar').classList.add('open'); document.querySelector('.ad-sidebar-overlay').classList.add('open');"></i>
+        <div class="ad-search">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Search analytics...">
+        </div>
+      </div>
+      <div class="ad-header-right">
+        <a href="index.html" class="ad-btn-white" style="margin-right:1rem; text-decoration:none; display:flex; align-items:center; gap:0.5rem; font-size:0.8rem; padding:0.4rem 0.8rem;"><i class="fas fa-external-link-alt"></i> View Store</a><div class="ad-header-icon"><i class="fas fa-bell"></i><div class="badge"></div></div>
+        <div class="ad-header-icon" style="margin-left: 0.5rem;"><i class="fas fa-cog"></i></div>
+        <div class="ad-user-profile">
+          <div class="ad-user-info">
+            <div class="ad-user-name">Embu Admin</div>
+            <div class="ad-user-role">Super User</div>
+          </div>
+          <div class="ad-user-avatar">
+            <img src="" alt="Admin">
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Scrollable Content -->
+    <div class="ad-content">
+      <h1 class="ad-page-title">Embu Sports House</h1>
+      <p class="ad-page-subtitle">Performance Overview & Operational Insights</p>
+
+      <!-- Stats Row -->
+      <div class="ad-stats-grid">
+        <div class="ad-stat-card">
+          <div class="ad-stat-badge success">+0.0%</div>
+          <div class="ad-stat-icon-wrapper"><i class="fas fa-money-bill-wave"></i></div>
+          <div class="ad-stat-label">TOTAL SALES</div>
+          <div class="ad-stat-val stat-number">KSH 0</div>
+        </div>
+        <div class="ad-stat-card">
+          <div class="ad-stat-badge success">+0.0%</div>
+          <div class="ad-stat-icon-wrapper"><i class="fas fa-shopping-bag"></i></div>
+          <div class="ad-stat-label">TOTAL ORDERS</div>
+          <div class="ad-stat-val stat-number">0</div>
+        </div>
+        <div class="ad-stat-card">
+          <div class="ad-stat-badge success" style="background:#eef7ff; color:#1e8dec;">+0.0%</div>
+          <div class="ad-stat-icon-wrapper"><i class="fas fa-users" style="color:#1e8dec;"></i></div>
+          <div class="ad-stat-label">NEW CUSTOMERS</div>
+          <div class="ad-stat-val stat-number">0</div>
+        </div>
+      </div>
+
+      <!-- Main Middle Section (Chart + Categories) -->
+      <div class="ad-middle-grid">
+        <!-- Chart -->
+        <div class="ad-card">
+          <div class="ad-card-header">
+            <div class="ad-card-title">Sales Overview</div>
+            <div class="ad-chart-toggles">
+              <div class="ad-chart-toggle active">Monthly</div>
+              <div class="ad-chart-toggle">Weekly</div>
+            </div>
+          </div>
+          <div class="ad-chart-area">
+            <svg class="ad-fake-chart-svg" viewBox="0 0 800 250" preserveAspectRatio="none">
+              <!-- Gradient fill area -->
+              <path d="M0,210 C150,70 300,200 450,210 C600,220 700,60 800,80 L800,250 L0,250 Z" fill="url(#blueGrad)"/>
+              <!-- Stroke line -->
+              <path d="M0,210 C150,70 300,200 450,210 C600,220 700,60 800,80" fill="none" stroke="#00609c" stroke-width="6" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="blueGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#00609c" stop-opacity="0.25" />
+                  <stop offset="100%" stop-color="#00609c" stop-opacity="0.0" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="ad-chart-x-axis" id="dash-chart-axis">
+            <!-- Dynamically populated timeline -->
+          </div>
+        </div>
+
+        <!-- Top Categories -->
+        <div class="ad-card">
+          <div class="ad-card-header" style="margin-bottom: 2rem;">
+            <div class="ad-card-title">Top Categories</div>
+          </div>
+          <div class="ad-cat-list" id="ad-top-categories">
+              <!-- Dynamically Populated by JS -->
+              <div style="font-size:0.8rem; color:#aaa; text-align:center; padding:1.5rem;">Detecting category popularity...</div>
+          </div>
+          <div class="ad-table-footer" style="padding-top:2.5rem;">
+            <a href="admin_analytics.html" class="ad-table-link">VIEW FULL REPORT</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Orders Table -->
+      <div class="ad-card ad-table-card">
+        <div class="ad-card-header">
+          <div class="ad-card-title">Recent Orders</div>
+          <a href="javascript:void(0)" id="btn-admin-dl-csv" class="ad-table-link">Download CSV</a>
+        </div>
+        <table class="ad-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Product</th>
+              <th>Date</th>
+              <th>Amount</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+<!-- Empty Database -->
+</tbody>
+        </table>
+        <div class="ad-table-footer" style="padding-top: 1rem;">
+          <a href="admin_orders.html" class="ad-table-link">VIEW ALL ORDERS</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <a href="admin_add_product.html" style="text-decoration:none;"><div class="ad-fab"><i class="fas fa-plus"></i></div></a>
+
+<script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
